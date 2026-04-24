@@ -1,0 +1,87 @@
+
+document.addEventListener('click', function (event) {
+  const link = event.target.closest('a[href="#terms"], a[href="#constitution"], a[href="#fees-terms"]');
+  if (!link) return;
+  event.preventDefault();
+  const target = document.querySelector(link.getAttribute('href'));
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+(function () {
+  const translations = {
+    en: {
+      kicker:'Join E tū', heroTitleStart:'Join', heroMembers:'workers', heroTitleEnd:'building better jobs and stronger communities together.', heroBody:'Become part of Aotearoa New Zealand’s largest private sector union. Get support at work, stand together with your workmates, and help build fairer workplaces across the country.', joinNow:'Join now', whyJoin:'Why join', point1:'Workplace support and representation', point2:'Collective strength for fair pay and safer work', point3:'Campaigns and a stronger voice in our communities', languageLabel:'Read this page in', languageHelp:'Choose a language', quickPath:'Quick path', quickTitle:'Choose the right way to join', quickCollective:'Collective agreement at your workplace?', quickCollectiveBody:'Use payroll deduction if there is an E tū collective agreement where you work.', quickIndividual:'Individual agreement or personal payer?', quickIndividualBody:'Use the personal payer pathway if you are not covered by an E tū collective agreement.', needHelp:'Need help?', startHere:'Start here', pathTitle:'Find your joining pathway', pathBody:'Answer two quick questions and we will point you to the right option for joining E tū.', agreementLabel:'What kind of employment agreement do you have?', agreementCollective:'There is an E tū collective agreement at my workplace', agreementIndividual:'I am on an individual agreement / personal payer', hoursLabel:'How many hours do you usually work each week?', hoursLt20:'Less than 20 hours', hours20to34:'20–34 hours', hours35plus:'35 hours or more', hoursFreelance:'Freelance journalist or musician', selectOption:'Select an option', resultPlaceholder:'Choose your agreement type and weekly hours to see your recommended joining option.', whyEyebrow:'Why join', whyTitle:'Stronger together at work and in our communities', feature1Title:'Support when it matters', feature1Body:'Get workplace representation, practical advice, and support from a union that stands with working people every day.', feature2Title:'Collective power for better work', feature2Body:'Members stand together for fair pay, better conditions, stronger health and safety, and more respect on the job.', feature3Title:'A bigger voice for change', feature3Body:'Join campaigns, education, and advocacy that improve working lives and strengthen our communities across Aotearoa.', industriesEyebrow:'Industries we cover', industriesTitle:'Who can join E tū?', industriesBody:'E tū mainly covers workers in these industries.', industry1:'Aviation', industry2:'Communications', industry3:'Community Support', industry4:'Engineering, Infrastructure and Extractions', industry5:'Manufacturing and Food', industry6:'Public and Commercial Services', feesEyebrow:'Membership fees', feesTitle:'Simple weekly fees', feesBody:'These are the weekly fees for members from 1 April 2026 to 31 March 2027.', feesNote:'Fees increase on 1 April each year in line with the Consumer Price Index from the previous year, under E tū policy.', pricingHeaderHours:'Hours worked', pricingHeaderFee:'Weekly fee', paymentEyebrow:'Payment options', paymentTitle:'Choose how you want to pay', paymentBody:'If you are new or rejoining, membership fees can be paid by direct debit, credit card, or payroll deduction.', payrollTitle:'Payroll deduction', payrollBody:'Best if there is an E tū collective agreement at your workplace.', directDebitTitle:'Direct debit / personal payer', directDebitBody:'Best if you are on an individual agreement or paying personally.', creditTitle:'Credit card', creditBody:'Use credit card if that is the most convenient option for you.', termsEyebrow:'Terms and information', termsTitle:'Important membership information', termsLink:'Terms of Membership', constitutionLink:'Union constitution', feesLink:'More about paying union fees', faqEyebrow:'Frequently asked questions', faq1Q:'Who can help if I am not sure whether I can join?', faq1A:'Call Union Support and our team can talk through your eligibility, workplace coverage, and the best joining option for you.', faq2Q:'Can I join if there is no E tū collective agreement at my workplace?', faq2A:'Yes. If you are on an individual employment agreement and there is no E tū collective agreement at your workplace, you can still join through the personal payer pathway.', faq3Q:'What if I need help with the form?', faq3A:'Call or email Union Support and we can help you choose the right form and complete the process.', ctaEyebrow:'Join E tū today', ctaTitlePrefix:'Stand with', ctaTitleSuffix:'workers across Aotearoa.', ctaBody:'Join now, get support at work, and help build stronger jobs and stronger communities.', ctaButtonPrimary:'Choose my joining option', ctaButtonSecondary:'Call Union Support', recommendedPayroll:'Recommended: Payroll deduction', recommendedPersonal:'Recommended: Personal payer / direct debit', payrollDesc:'Because there is an E tū collective agreement at your workplace, payroll deduction is usually the best joining option.', personalDesc:'Because you are on an individual agreement or paying personally, the personal payer / direct debit pathway is usually the best option.', yourBand:'Your fee band:', currentFee:'Current weekly fee:', perWeek:'per week', helpTextPrefix:'Need help deciding? Call ', helpTextSuffix:' and our team will help.', callForHelp:'Call for help', continuePayroll:'Go to payroll deduction', continuePersonal:'Go to personal payer'
+    },
+    mi: {
+      kicker:'Hono mai ki E tū', heroTitleStart:'Hono mai ki ngā', heroMembers:'kaimahi', heroTitleEnd:'e hanga tahi ana i ngā mahi pai ake me ngā hapori kaha ake.', heroBody:'Hono mai ki te uniana tūmataiti nui rawa atu o Aotearoa. Tikina te tautoko ki te wāhi mahi, tū ngātahi me ō hoa mahi, ā, āwhinatia te hanga wāhi mahi tōkeke ake puta noa i te motu.', joinNow:'Hono mai ināianei', whyJoin:'He aha ai?', point1:'Tautoko me te māngai ki te wāhi mahi', point2:'Te kaha ngātahi mō te utu tika me te mahi haumaru', point3:'Ngā kaupapa whakahau me te reo kaha ake i ō tātou hapori', languageLabel:'Pānuihia tēnei whārangi ki te', languageHelp:'Kōwhiria he reo', quickPath:'Ara tere', quickTitle:'Kōwhiria te huarahi tika hei hono mai', quickCollective:'He kirimana ā-rōpū kei tō wāhi mahi?', quickCollectiveBody:'Whakamahia te tangohanga utu mēnā he kirimana ā-rōpū E tū kei tō mahi.', quickIndividual:'He kirimana takitahi, he utu whaiaro rānei?', quickIndividualBody:'Whakamahia te ara utu whaiaro mēnā kāore koe e kapi ana i tētahi kirimana ā-rōpū E tū.', needHelp:'Me āwhina?', startHere:'Tīmata i konei', pathTitle:'Kimihia tō ara whakauru', pathBody:'Whakautua kia rua ngā pātai poto, ā, ka tohu mātou i te kōwhiringa tika hei hono mai ki E tū.', agreementLabel:'He aha te momo kirimana mahi kei a koe?', agreementCollective:'He kirimana ā-rōpū E tū kei tō wāhi mahi', agreementIndividual:'Kei runga au i te kirimana takitahi / utu whaiaro', hoursLabel:'E hia ngā hāora e mahi ai koe i ia wiki?', hoursLt20:'I raro iho i te 20 hāora', hours20to34:'20–34 hāora', hours35plus:'35 hāora neke atu', hoursFreelance:'Kaituhi pāpāho motuhake, kaiwaiata rānei', selectOption:'Kōwhiria tētahi kōwhiringa', resultPlaceholder:'Kōwhiria tō momo kirimana me ō hāora ia wiki kia kite i te kōwhiringa tika.', whyEyebrow:'He aha ai', whyTitle:'Kia kaha ake te tū ngātahi ki te mahi me ō tātou hapori', feature1Title:'He tautoko ina tino hiahiatia', feature1Body:'Whiwhi māngai ki te wāhi mahi, tohutohu whaihua, me te tautoko a tētahi uniana e tū ana ki te taha o ngā kaimahi ia rā.', feature2Title:'Te mana ngātahi mō te mahi pai ake', feature2Body:'Ka tū ngātahi ngā mema mō te utu tika, ngā tikanga pai ake, te hauora me te haumaru kaha ake, me te manaaki i te wāhi mahi.', feature3Title:'He reo nui ake mō te panoni', feature3Body:'Hono atu ki ngā kaupapa whakahau, mātauranga, me te tohe mō ngā panonitanga e whakapai ake ana i te oranga mahi me ngā hapori o Aotearoa.', industriesEyebrow:'Ngā ahumahi e kapi ana', industriesTitle:'Mā wai a E tū?', industriesBody:'Ko ēnei ngā ahumahi matua e kapi ana e E tū.', industry1:'Rererangi', industry2:'Whakawhitiwhiti kōrero', industry3:'Tautoko hapori', industry4:'Hangarau, hanganga, me ngā tangohanga', industry5:'Whakanao me te kai', industry6:'Ratonga tūmatanui me ngā ratonga arumoni', feesEyebrow:'Ngā utu mematanga', feesTitle:'Ngā utu wiki māmā', feesBody:'Ko ēnei ngā utu wiki mō ngā mema mai i te 1 Āperira 2026 ki te 31 Māehe 2027.', feesNote:'Ka piki ngā utu i te 1 Āperira ia tau e hāngai ana ki te CPI o te tau i mua, i raro i te kaupapa here a E tū.', pricingHeaderHours:'Ngā hāora mahi', pricingHeaderFee:'Utu wiki', paymentEyebrow:'Ngā kōwhiringa utu', paymentTitle:'Kōwhiria tō ara utu', paymentBody:'Mēnā he mema hou koe, he mema hoki mai rānei, ka taea te utu mā te direct debit, kāri nama, tangohanga utu rānei.', payrollTitle:'Tangohanga utu', payrollBody:'He pai tēnei mēnā he kirimana ā-rōpū E tū kei tō wāhi mahi.', directDebitTitle:'Direct debit / utu whaiaro', directDebitBody:'He pai tēnei mēnā kei runga koe i te kirimana takitahi, kei te utu whaiaro rānei.', creditTitle:'Kāri nama', creditBody:'Whakamahia te kāri nama mēnā koirā te huarahi ngāwari mōu.', termsEyebrow:'Ngā tikanga me ngā pārongo', termsTitle:'Ngā pārongo mematanga nui', termsLink:'Ngā tikanga mematanga', constitutionLink:'Te ture whakahaere a te uniana', feesLink:'Ētahi atu kōrero mō te utu i ngā utu uniana', faqEyebrow:'Ngā pātai auau', faq1Q:'Mā wai au e āwhina mēnā kāore au i te mōhio mēnā ka taea e au te hono mai?', faq1A:'Waea atu ki Union Support, ā, ka āwhina tā mātou tīma ki te kōrero mō tō āheitanga me te ara pai rawa atu mōu.', faq2Q:'Ka taea tonu e au te hono mai mēnā kāore he kirimana ā-rōpū E tū ki taku wāhi mahi?', faq2A:'Āe. Mēnā kei runga koe i te kirimana takitahi, ā, kāore he kirimana ā-rōpū E tū i tō wāhi mahi, ka taea tonu e koe te hono mai mā te ara utu whaiaro.', faq3Q:'Ka pēhea mēnā me āwhina au ki te puka?', faq3A:'Waea mai, īmēra mai rānei ki Union Support, ā, ka āwhina mātou ki te kōwhiri i te puka tika me te whakaoti i te tukanga.', ctaEyebrow:'Hono mai ki E tū i tēnei rā', ctaTitlePrefix:'Tū ngātahi me ngā', ctaTitleSuffix:'kaimahi puta noa i Aotearoa.', ctaBody:'Hono mai ināianei, tikina te tautoko ki te mahi, ā, āwhinatia te hanga mahi kaha ake me ngā hapori kaha ake.', ctaButtonPrimary:'Kōwhiria taku ara whakauru', ctaButtonSecondary:'Waea ki Union Support', recommendedPayroll:'Tohutohu: Tangohanga utu', recommendedPersonal:'Tohutohu: Utu whaiaro / direct debit', payrollDesc:'Nā te mea he kirimana ā-rōpū E tū kei tō wāhi mahi, ko te tangohanga utu te ara pai rawa atu mō te hono mai.', personalDesc:'Nā te mea kei runga koe i te kirimana takitahi, kei te utu whaiaro rānei, ko te ara utu whaiaro / direct debit te kōwhiringa pai rawa atu.', yourBand:'Tō kāwai utu:', currentFee:'Utu wiki o nāianei:', perWeek:'ia wiki', helpTextPrefix:'Me āwhina ki te whakatau? Waea ki ', helpTextSuffix:' ā, mā tā mātou tīma koe e āwhina.', callForHelp:'Waea mō te āwhina', continuePayroll:'Haere ki te tangohanga utu', continuePersonal:'Haere ki te utu whaiaro'
+    }
+  };
+  const fallbackLangs = ['sm', 'to', 'zh', 'hi', 'fil'];
+  fallbackLangs.forEach((lang) => { translations[lang] = translations.en; });
+
+  function applyTranslations(root, lang, memberCount) {
+    const dict = translations[lang] || translations.en;
+    root.querySelectorAll('[data-i18n]').forEach((node) => {
+      const key = node.getAttribute('data-i18n');
+      if (dict[key]) node.textContent = dict[key];
+    });
+    const ctaTitle = root.querySelector('[data-i18n="ctaTitle"]');
+    if (ctaTitle) ctaTitle.textContent = dict.ctaTitlePrefix + ' ' + memberCount + ' ' + dict.ctaTitleSuffix;
+  }
+
+  function initBlock(root) {
+    const wrapper = root.closest('.etu-join-block-wrapper');
+    const agreementField = root.querySelector('[data-agreement]');
+    const hoursField = root.querySelector('[data-hours]');
+    const result = root.querySelector('[data-result]');
+    const langButtons = root.querySelectorAll('.etu-lang');
+    const memberCount = wrapper?.dataset.memberCount || '50,000';
+    const supportPhone = wrapper?.dataset.supportPhone || '0800 1 UNION';
+    const supportPhoneRaw = wrapper?.dataset.supportPhoneRaw || '0800186466';
+    const payrollUrl = wrapper?.dataset.payrollUrl || '#';
+    const personalPayerUrl = wrapper?.dataset.personalPayerUrl || '#';
+    const feeMap = { lt20:'$5.08', '20to34':'$8.11', '35plus':'$10.15', freelance:'$5.08' };
+    let currentLang = 'en';
+
+    function setActiveLanguage(lang) {
+      currentLang = translations[lang] ? lang : 'en';
+      langButtons.forEach((button) => {
+        button.classList.toggle('is-active', button.dataset.lang === currentLang);
+      });
+      applyTranslations(root, currentLang, memberCount);
+      renderResult();
+    }
+
+    function renderResult() {
+      const dict = translations[currentLang] || translations.en;
+      const agreement = agreementField?.value;
+      const hours = hoursField?.value;
+      if (!agreement || !hours) {
+        result.innerHTML = '<div class="etu-result__placeholder">' + dict.resultPlaceholder + '</div>';
+        return;
+      }
+      const isCollective = agreement === 'collective';
+      const title = isCollective ? dict.recommendedPayroll : dict.recommendedPersonal;
+      const description = isCollective ? dict.payrollDesc : dict.personalDesc;
+      const actionText = isCollective ? dict.continuePayroll : dict.continuePersonal;
+      const link = isCollective ? payrollUrl : personalPayerUrl;
+      result.innerHTML = '' +
+        '<div class="etu-result__content">' +
+          '<h3>' + title + '</h3>' +
+          '<p>' + description + '</p>' +
+          '<p><strong>' + dict.yourBand + '</strong> ' + (dict['hours' + (hours === 'lt20' ? 'Lt20' : hours === '20to34' ? '20to34' : hours === '35plus' ? '35plus' : 'Freelance')] || hours) + '<br><strong>' + dict.currentFee + '</strong> ' + feeMap[hours] + ' ' + dict.perWeek + '</p>' +
+          '<p class="etu-result__meta">' + dict.helpTextPrefix + supportPhone + dict.helpTextSuffix + '</p>' +
+          '<div class="etu-actions"><a class="etu-btn etu-btn--primary" href="' + link + '">' + actionText + '</a><a class="etu-btn etu-btn--ghost" href="tel:' + supportPhoneRaw + '">' + dict.callForHelp + '</a></div>' +
+        '</div>';
+    }
+
+    agreementField?.addEventListener('change', renderResult);
+    hoursField?.addEventListener('change', renderResult);
+    langButtons.forEach((button) => {
+      button.addEventListener('click', function () { setActiveLanguage(button.dataset.lang); });
+    });
+    setActiveLanguage('en');
+  }
+
+  document.querySelectorAll('[data-etu-join-block]').forEach(initBlock);
+})();
